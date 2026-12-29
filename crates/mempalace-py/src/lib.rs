@@ -1,4 +1,4 @@
-// pyo3 0.22's #[pymethods] wrappers convert each PyResult into itself;
+// pyo3 0.29.s #[pymethods] wrappers convert each PyResult into itself;
 // the lint fires on that generated code, not on anything written here.
 #![allow(clippy::useless_conversion)]
 
@@ -41,7 +41,7 @@ impl PyNativeVectorIndex {
         collection_name: Option<&str>,
     ) -> PyResult<Self> {
         let index = py
-            .allow_threads(|| VectorIndex::load_from_sqlite(db_path, collection_name))
+            .detach(|| VectorIndex::load_from_sqlite(db_path, collection_name))
             .map_err(to_py_err)?;
         Ok(Self { inner: index })
     }
@@ -67,7 +67,7 @@ impl PyNativeVectorIndex {
         filter_wing: Option<&str>,
     ) -> PyResult<Vec<QueryHit>> {
         let hits = py
-            .allow_threads(|| self.inner.query(&query_embedding, k, filter_wing))
+            .detach(|| self.inner.query(&query_embedding, k, filter_wing))
             .map_err(to_py_err)?;
         Ok(hits
             .into_iter()
@@ -84,7 +84,7 @@ impl PyNativeVectorIndex {
         filter_wing: Option<&str>,
     ) -> PyResult<Vec<QueryHit>> {
         let hits = py
-            .allow_threads(|| self.inner.query_parallel(&query_embedding, k, filter_wing))
+            .detach(|| self.inner.query_parallel(&query_embedding, k, filter_wing))
             .map_err(to_py_err)?;
         Ok(hits
             .into_iter()
