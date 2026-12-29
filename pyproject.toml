@@ -304,3 +304,10 @@ exclude_lines = [
 # this over fail_under when sys.platform == "win32". Local pytest and CI both
 # read it; neither passes --cov-fail-under.
 fail_under_windows = 80
+
+[tool.uv]
+constraint-dependencies = [
+    "filelock>=4.2.1; python_full_version >= '3.11'",
+    "soupsieve>=4.0.0; python_full_version >= '3.11.5'",
+    "transformers>=5.25.0; python_full_version >= '3.11'",
+]
